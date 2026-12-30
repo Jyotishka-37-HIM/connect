@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Connect — Video meetings made simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Connect home">
+      <span class="brand-mark">C</span>
+      <span>Connect</span>
+    </a>
+    <span class="top-note">Simple video meetings</span>
+  </header>
+
+  <main>
+    <section id="homeView" class="home-layout">
+      <div class="intro">
+        <div class="eyebrow"><span class="live-dot"></span> Meet from anywhere</div>
+        <h1>Good conversations<br><span>start with Connect.</span></h1>
+        <p class="intro-copy">Create a room, share its code, and talk face to face. No complicated setup.</p>
+        <div class="feature-line">
+          <span>✓ Free room codes</span>
+          <span>✓ Up to 10 people</span>
+          <span>✓ Audio and video</span>
+        </div>
+      </div>
+
+      <section class="join-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2>Start or join a meeting</h2>
+          </div>
+          <div class="card-icon">⌁</div>
+        </div>
+
+        <label for="displayName">Your name</label>
+        <input id="displayName" type="text" maxlength="24" placeholder="Enter your name" autocomplete="name">
+
+        <button id="createBtn" class="primary-btn" type="button">
+          <span>＋</span> Create a new meeting
+        </button>
+
+        <div class="separator"><span>OR JOIN WITH A CODE</span></div>
+
+        <label for="roomCode">Meeting code</label>
+        <div class="join-row">
+          <input id="roomCode" type="text" maxlength="6" placeholder="e.g. AB12CD" autocomplete="off" spellcheck="false">
+          <button id="joinBtn" class="secondary-btn" type="button">Join</button>
+        </div>
+        <p id="homeMessage" class="message" role="status"></p>
+        <p class="privacy-note">Your browser will ask for camera and microphone permission when you enter.</p>
+      </section>
+    </section>
+
+    <section id="meetingView" class="meeting-view hidden">
+      <div class="meeting-heading">
+        <div>
+          <p class="eyebrow">YOU'RE IN A MEETING</p>
+          <h2>Room <span id="activeRoomCode" class="room-code">------</span></h2>
+        </div>
+        <button id="copyCodeBtn" class="copy-btn" type="button">Copy invite code</button>
+      </div>
+
+      <div id="videoGrid" class="video-grid">
+        <article class="video-tile local-tile" id="localTile">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <div class="video-placeholder">You</div>
+          <div class="tile-footer"><span id="localName">You</span><span class="you-tag">YOU</span></div>
+          <span id="localMicStatus" class="mic-status" aria-label="Microphone on">♫</span>
+        </article>
+      </div>
+
+      <div class="meeting-bottom">
+        <div class="meeting-info"><span class="live-dot"></span><span id="participantCount">1 person in this room</span></div>
+        <div class="controls">
+          <button id="micBtn" class="control-btn" type="button" aria-label="Mute microphone">
+            <span class="control-icon">🎙</span><span id="micLabel">Mute</span>
+          </button>
+          <button id="cameraBtn" class="control-btn" type="button" aria-label="Turn camera off">
+            <span class="control-icon">▣</span><span id="cameraLabel">Camera on</span>
+          </button>
+          <button id="leaveBtn" class="leave-btn" type="button"><span>☎</span> Leave</button>
+        </div>
+        <div class="meeting-help">Having trouble? Check your browser's camera and microphone permissions.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
